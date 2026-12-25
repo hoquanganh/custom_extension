@@ -32,17 +32,34 @@ git clone https://github.com/hoquanganh/custom_extension.git
 
 Trình duyệt chạy extension trực tiếp từ thư mục này, nên đừng xoá hay di chuyển nó sau khi cài.
 
-### Firefox
+### Firefox (142 trở lên)
 
-1. Mở `about:debugging#/runtime/this-firefox`.
-2. Bấm **Load Temporary Add-on…** và chọn file `extension/manifest.json`.
+**Dùng thử khi đang sửa code:** mở `about:debugging#/runtime/this-firefox`, bấm **Load Temporary Add-on…** và chọn file `extension/manifest.json`. Add-on cài kiểu này mất khi khởi động lại Firefox.
 
-Add-on cài kiểu này sẽ mất khi khởi động lại Firefox và phải nạp lại. Muốn cài hẳn thì cần thêm `browser_specific_settings.gecko.id` vào `manifest.json` rồi ký add-on qua [addons.mozilla.org](https://addons.mozilla.org/developers/).
+**Cài hẳn:** Firefox chỉ giữ add-on đã được Mozilla ký.
+
+1. Tăng `version` trong `extension/manifest.json` nếu phiên bản đó đã từng gửi ký.
+2. Đóng gói:
+
+   ```bash
+   mkdir -p dist && rm -f dist/custom-extension.zip && (cd extension && zip -qrX ../dist/custom-extension.zip . -x '*.DS_Store')
+   ```
+
+3. Kiểm tra bằng công cụ của Mozilla (không bắt buộc):
+
+   ```bash
+   npx addons-linter --self-hosted dist/custom-extension.zip
+   ```
+
+4. Vào [addons.mozilla.org/developers](https://addons.mozilla.org/developers/), chọn **Submit a New Add-on**, chọn **On your own** (không hiện công khai trên cửa hàng) và tải file zip lên.
+5. Ký xong, tải file `.xpi` về và mở bằng Firefox.
+
+Giữ nguyên `gecko.id` trong `manifest.json`: đổi ID thì Firefox coi đó là một add-on khác.
 
 ### Cập nhật sau khi sửa code
 
 - **Chrome:** bấm nút tải lại của extension trong `chrome://extensions`.
-- **Firefox:** bấm **Reload** trong `about:debugging`.
+- **Firefox:** bấm **Reload** trong `about:debugging` với bản dùng thử. Bản cài hẳn thì phải ký lại và cài file `.xpi` mới.
 
 Sau đó tải lại trang web đang mở.
 
