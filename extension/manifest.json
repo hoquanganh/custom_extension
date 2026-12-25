@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Custom Extension",
+  "version": "2.0",
+  "description": "Bộ công cụ web cá nhân: tải nhạc/video đang phát và tuỳ chỉnh từng trang web.",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "icons": { "128": "icon.png" },
+  "action": { "default_popup": "popup/popup.html", "default_icon": "icon.png" },
+  "content_scripts": [
+    { "matches": ["*://*.xem20.net/*"], "js": ["sites/xem20.net.js"] }
+  ]
+}

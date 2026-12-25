@@ -1,6 +1,6 @@
-// Run: node popup.test.cjs
+// Run: node tests/media.test.cjs
 const assert = require('assert');
-const src = require('fs').readFileSync(__dirname + '/popup.js', 'utf8').replace(/main\(\);\s*$/, '');
+const src = require('fs').readFileSync(__dirname + '/../extension/popup/media.js', 'utf8').replace(/main\(\);\s*$/, '');
 const fileName = new Function(src + '; return fileName;')();
 const name = (title, url, video = false) => fileName({ title, url, video });
 assert.equal(name('Bài hát - Ca sĩ', 'https://a.b/63940f?authen=x.mp4'), 'Bài hát - Ca sĩ.mp3');

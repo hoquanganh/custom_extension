@@ -3,11 +3,15 @@
 <meta charset="utf-8">
 <style>
   body { width: 300px; margin: 0; padding: 12px; font: 14px system-ui; color-scheme: light dark; }
+  h1 { margin: 0 0 8px; font-size: 14px; }
   .item + .item { margin-top: 12px; }
   .name { margin-bottom: 6px; overflow-wrap: anywhere; }
   a { display: block; padding: 8px; border-radius: 6px; background: #7a28c4; color: #fff; text-align: center; text-decoration: none; font-weight: 600; }
 </style>
-<div id="list"></div>
-<p id="status" role="status"></p>
-<script src="popup.js"></script>
+<section>
+  <h1>Tải nhạc/video</h1>
+  <div id="media-list"></div>
+  <p id="media-status" role="status"></p>
+</section>
+<script type="module" src="media.js"></script>
 </html>

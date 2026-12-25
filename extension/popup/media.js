@@ -24,7 +24,7 @@ function fileName({ title, url, video }) {
 }
 
 async function main() {
-  const status = document.getElementById('status');
+  const status = document.getElementById('media-status');
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   let results;
   try {
@@ -62,7 +62,7 @@ async function main() {
       }
     };
     item.append(name, link);
-    document.getElementById('list').append(item);
+    document.getElementById('media-list').append(item);
   }
 }
 

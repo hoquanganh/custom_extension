@@ -1,9 +1,0 @@
-{
-  "manifest_version": 3,
-  "name": "Tải nhạc MP3/MP4",
-  "version": "1.1",
-  "description": "Hiện nút tải cho nhạc/video đang phát trên trang, gỡ bảng chặn trình chặn quảng cáo trên xem20.net.",
-  "permissions": ["activeTab", "scripting", "downloads"],
-  "action": { "default_popup": "popup.html" },
-  "content_scripts": [{ "matches": ["*://*.xem20.net/*"], "js": ["ungate.js"] }]
-}

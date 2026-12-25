@@ -1,6 +1,6 @@
 # custom_extension
 
-Extension cá nhân cho Chrome và Firefox (Manifest V3), nằm trong thư mục `media-downloader/`.
+Bộ công cụ web cá nhân cho Chrome và Firefox (Manifest V3): gom các tuỳ chỉnh lặt vặt khi lướt web vào một extension, nằm trong thư mục `extension/`.
 
 ## Tính năng
 
@@ -21,7 +21,7 @@ git clone https://github.com/hoquanganh/custom_extension.git
 
 1. Mở `chrome://extensions`.
 2. Bật **Developer mode** ở góc phải trên.
-3. Bấm **Load unpacked** và chọn thư mục `media-downloader`.
+3. Bấm **Load unpacked** và chọn thư mục `extension`.
 4. Ghim extension lên thanh công cụ.
 
 Trình duyệt chạy extension trực tiếp từ thư mục này, nên đừng xoá hay di chuyển nó sau khi cài.
@@ -29,7 +29,7 @@ Trình duyệt chạy extension trực tiếp từ thư mục này, nên đừng
 ### Firefox
 
 1. Mở `about:debugging#/runtime/this-firefox`.
-2. Bấm **Load Temporary Add-on…** và chọn file `media-downloader/manifest.json`.
+2. Bấm **Load Temporary Add-on…** và chọn file `extension/manifest.json`.
 
 Add-on cài kiểu này sẽ mất khi khởi động lại Firefox và phải nạp lại. Muốn cài hẳn thì cần thêm `browser_specific_settings.gecko.id` vào `manifest.json` rồi ký add-on qua [addons.mozilla.org](https://addons.mozilla.org/developers/).
 
@@ -61,7 +61,7 @@ Mở trang như bình thường, bảng chặn sẽ tự biến mất. Bảng c�
 | "Không đọc được trang này" | Trình duyệt không cho extension chạy trên trang này, ví dụ trang cài đặt. |
 | Link đã sao chép không mở được | Link của Zing MP3 có thời hạn. Phát lại bài để lấy link mới. |
 | Bảng chặn vẫn hiện trên Firefox | Vào `about:addons`, chọn extension, mở tab **Permissions** và bật quyền cho xem20.net. |
-| Bảng chặn hiện lại sau một thời gian | Có thể trang đã đổi tên bảng. Cập nhật `cd-access-gate` và `cd-access-locked` trong `ungate.js`. |
+| Bảng chặn hiện lại sau một thời gian | Có thể trang đã đổi tên bảng. Cập nhật `cd-access-gate` và `cd-access-locked` trong `sites/xem20.net.js`. |
 
 ## Giới hạn
 
@@ -81,15 +81,34 @@ Extension không thu thập hay gửi dữ liệu đi đâu.
 
 ## Cấu trúc
 
-| File | Vai trò |
-| --- | --- |
-| `manifest.json` | Khai báo extension và quyền. |
-| `popup.html`, `popup.js` | Popup tìm và tải nhạc/video. |
-| `ungate.js` | Gỡ bảng chặn trên xem20.net. |
-| `popup.test.cjs` | Test cách đặt tên file. |
+```
+extension/              Thư mục nạp vào trình duyệt
+├── manifest.json       Khai báo extension và quyền
+├── icon.png
+├── popup/              Công cụ chạy khi bấm icon
+│   ├── popup.html      Mỗi công cụ một <section>
+│   └── media.js        Tải nhạc/video
+└── sites/              Script tự chạy, mỗi trang web một file
+    └── xem20.net.js    Gỡ bảng chặn
+tests/                  Test, không nạp vào trình duyệt
+```
+
+## Thêm tính năng mới
+
+**Tuỳ chỉnh một trang web** (tự chạy khi mở trang): tạo `sites/<tên miền>.js`, rồi thêm một dòng vào `content_scripts` trong `manifest.json`:
+
+```json
+{ "matches": ["*://*.example.com/*"], "js": ["sites/example.com.js"] }
+```
+
+**Công cụ trong popup** (chạy khi bấm icon): tạo `popup/<công cụ>.js`, rồi thêm vào `popup.html` một `<section>` và một thẻ `<script type="module">`. Đặt tiền tố cho `id` theo tên công cụ (như `media-list`) để không trùng nhau.
+
+Chỉ thêm quyền vào `manifest.json` khi tính năng thật sự cần, và ghi lý do vào bảng quyền ở trên.
+
+## Test
 
 Chạy test (cần Node.js):
 
 ```bash
-node media-downloader/popup.test.cjs
+node tests/media.test.cjs
 ```
