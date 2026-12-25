@@ -3,7 +3,11 @@ function unlock() {
   document.getElementById('cd-access-gate')?.remove();
   document.documentElement.classList.remove('cd-access-locked');
 }
-unlock();
-// The site can lock again later. Waiting a frame avoids an endless loop if it re-locks immediately.
-new MutationObserver(() => requestAnimationFrame(unlock))
-  .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+chrome.storage.local.get('off').then(({ off }) => {
+  if (off) return;
+  unlock();
+  // The site can lock again later. Waiting a frame avoids an endless loop if it re-locks immediately.
+  new MutationObserver(() => requestAnimationFrame(unlock))
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+});

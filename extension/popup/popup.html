@@ -1,17 +1,72 @@
 <!DOCTYPE html>
 <html lang="vi">
 <meta charset="utf-8">
-<style>
-  body { width: 300px; margin: 0; padding: 12px; font: 14px system-ui; color-scheme: light dark; }
-  h1 { margin: 0 0 8px; font-size: 14px; }
-  .item + .item { margin-top: 12px; }
-  .name { margin-bottom: 6px; overflow-wrap: anywhere; }
-  a { display: block; padding: 8px; border-radius: 6px; background: #7a28c4; color: #fff; text-align: center; text-decoration: none; font-weight: 600; }
-</style>
-<section>
-  <h1>Tải nhạc/video</h1>
-  <div id="media-list"></div>
-  <p id="media-status" role="status"></p>
-</section>
-<script type="module" src="media.js"></script>
+<title>Custom Extension</title>
+<link rel="stylesheet" href="popup.css">
+<header>
+  <img src="../icon.png" width="28" height="28" alt="">
+  <strong>Custom Extension</strong>
+  <span id="site"></span>
+</header>
+<main>
+  <section id="view-media" hidden>
+    <div class="disc">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <img id="media-art" alt="" hidden>
+    </div>
+    <h1 id="media-title">Đang tìm nhạc…</h1>
+    <p id="media-text"></p>
+    <a id="media-download" class="primary" hidden></a>
+    <div id="media-speed" role="group" aria-label="Tốc độ phát" hidden>
+      <button value="0.75">0.75x</button><button value="1">1x</button><button value="1.25">1.25x</button><button value="1.5">1.5x</button><button value="2">2x</button>
+    </div>
+    <div id="media-list"></div>
+    <p id="media-status" class="status" role="status"></p>
+  </section>
+
+  <section id="view-screenshot" hidden>
+    <div class="disc">
+      <svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>
+    </div>
+    <h1>Chụp trang này</h1>
+    <p>Tự cuộn hết trang, ghép thành một ảnh và lưu về máy.</p>
+    <button id="screenshot-button" class="primary">Chụp toàn trang</button>
+    <button id="screenshot-visible" class="secondary">Chỉ chụp phần đang thấy</button>
+    <p id="screenshot-status" class="status" role="status"></p>
+  </section>
+
+  <section id="view-tools" hidden>
+    <button id="tool-unlock" class="card">
+      <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+      <span><b>Mở khoá sao chép</b>Bôi đen, copy và bấm chuột phải trên trang bị chặn</span>
+    </button>
+    <button id="tool-link" class="card">
+      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>
+      <span><b>Sao chép link gọn</b>Bỏ phần theo dõi như fbclid, utm trước khi gửi</span>
+    </button>
+    <button id="tool-colors" class="card">
+      <svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+      <span><b>Đổi nền sáng/tối</b>Đảo màu trang để đọc đỡ chói, trừ ảnh và video</span>
+    </button>
+    <p id="tools-status" class="status" role="status"></p>
+  </section>
+
+  <section id="view-off" hidden>
+    <div class="disc off">
+      <svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.5 7a8 8 0 1 0 11 0"/></svg>
+    </div>
+    <h1>Extension đang tắt</h1>
+    <p>Không có gì tự chạy trên các trang web. Tải lại trang đang mở để áp dụng.</p>
+    <button id="power-on" class="primary">Bật extension</button>
+  </section>
+</main>
+<footer>
+  <nav>
+    <button data-view="media"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Nhạc</button>
+    <button data-view="screenshot"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>Chụp</button>
+    <button data-view="tools"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Tiện ích</button>
+  </nav>
+  <label><input id="power" type="checkbox" role="switch" aria-label="Bật extension"><span id="power-label"></span></label>
+</footer>
+<script type="module" src="popup.js"></script>
 </html>

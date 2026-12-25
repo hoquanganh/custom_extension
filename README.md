@@ -4,7 +4,13 @@ Bộ công cụ web cá nhân cho Chrome và Firefox (Manifest V3): gom các tu�
 
 ## Tính năng
 
-- **Tải nhạc/video đang phát:** bấm icon extension để hiện nút **Tải MP3** hoặc **Tải MP4**. File được đặt tên theo bài hát và ca sĩ, ví dụ `Tên bài - Ca sĩ.mp3`.
+- **Tải nhạc/video đang phát:** tab **Nhạc** hiện nút **Tải MP3** hoặc **Tải MP4**. File được đặt tên theo bài hát và ca sĩ, ví dụ `Tên bài - Ca sĩ.mp3`.
+- **Đổi tốc độ phát:** từ 0.75x đến 2x, giữ nguyên khi sang bài tiếp theo.
+- **Chụp trang:** tự cuộn hết trang và ghép thành một ảnh PNG, hoặc chỉ chụp phần đang thấy.
+- **Mở khoá sao chép:** cho bôi đen, copy và bấm chuột phải trên trang bị chặn.
+- **Sao chép link gọn:** bỏ các tham số theo dõi (`fbclid`, `utm_…`, `gclid`, `zarsrc`…) khỏi link.
+- **Đổi nền sáng/tối:** đảo màu trang đang xem, trừ ảnh và video.
+- **Bật/tắt cả extension** bằng công tắc ON/OFF ở góc dưới popup.
 - **Gỡ bảng "Phát hiện trình chặn quảng cáo"** trên xem20.net và mở khoá trang phía sau. Tính năng này tự chạy, không cần bấm gì.
 
 Extension không chặn quảng cáo. Hãy dùng kèm một trình chặn như AdBlock.
@@ -45,8 +51,24 @@ Sau đó tải lại trang web đang mở.
 ### Tải nhạc
 
 1. Mở trang nhạc, ví dụ <https://zingmp3.vn/zing-chart>, và phát một bài.
-2. Bấm icon extension.
+2. Bấm icon extension. Popup mở sẵn tab **Nhạc**.
 3. Bấm **Tải MP3**. Muốn lấy link thì bấm chuột phải vào nút và sao chép link.
+
+### Chụp trang
+
+1. Mở trang cần chụp và đóng các bảng quảng cáo, thông báo đang che trang.
+2. Bấm icon extension, chọn tab **Chụp**, rồi bấm **Chụp toàn trang** hoặc **Chỉ chụp phần đang thấy**.
+3. Khi chụp toàn trang, giữ popup mở cho đến khi hiện "Đã lưu ảnh". Đóng popup giữa chừng sẽ huỷ lần chụp.
+
+Ảnh được đặt tên theo tiêu đề trang. Nếu trang cuộn bên trong một khung (như Zing MP3) thì ảnh chỉ gồm phần nội dung của khung đó. Thanh cố định ở đầu trang chỉ xuất hiện một lần, thanh cố định ở cuối trang được ẩn đi.
+
+### Tiện ích
+
+Bấm icon extension, chọn tab **Tiện ích** rồi bấm tiện ích cần dùng. Chúng chỉ áp dụng cho trang đang mở, tải lại trang là trở về như cũ.
+
+### Bật/tắt
+
+Gạt công tắc ở góc dưới popup. Khi tắt, các script tự chạy (như trên xem20.net) dừng hẳn và các công cụ bị khoá. Trạng thái được nhớ cho lần mở sau. Tải lại trang đang mở để áp dụng.
 
 ### xem20.net
 
@@ -56,9 +78,10 @@ Mở trang như bình thường, bảng chặn sẽ tự biến mất. Bảng c�
 
 | Hiện tượng | Cách xử lý |
 | --- | --- |
-| "Chưa thấy nhạc" | Phát bài hát trước, rồi mở lại popup. |
-| "Trang này phát dạng stream chia nhỏ" | Trang không có file trực tiếp (ví dụ YouTube), extension không tải được. |
+| Popup báo "Chưa thấy nhạc" | Phát bài hát trước, rồi mở lại popup. |
+| "Không có file để tải" | Trang phát dạng stream chia nhỏ (ví dụ YouTube), extension không tải được. |
 | "Không đọc được trang này" | Trình duyệt không cho extension chạy trên trang này, ví dụ trang cài đặt. |
+| "Đã lưu ảnh, nhưng không chụp được hết trang" | Trang quá dài hoặc cuộn vô tận. Extension dừng sau 60 lần cuộn. |
 | Link đã sao chép không mở được | Link của Zing MP3 có thời hạn. Phát lại bài để lấy link mới. |
 | Bảng chặn vẫn hiện trên Firefox | Vào `about:addons`, chọn extension, mở tab **Permissions** và bật quyền cho xem20.net. |
 | Bảng chặn hiện lại sau một thời gian | Có thể trang đã đổi tên bảng. Cập nhật `cd-access-gate` và `cd-access-locked` trong `sites/xem20.net.js`. |
@@ -66,6 +89,7 @@ Mở trang như bình thường, bảng chặn sẽ tự biến mất. Bảng c�
 ## Giới hạn
 
 - Chỉ tải đúng file trình duyệt đang phát, không mở khoá bài Premium hay chất lượng cao hơn.
+- Ảnh chụp trang rất dài được thu nhỏ để vừa giới hạn kích thước ảnh của trình duyệt.
 - Link không có đuôi file được coi là `.mp3` (nhạc) hoặc `.mp4` (video).
 - Nhạc và video có thể có bản quyền, chỉ nên tải để dùng cá nhân.
 
@@ -73,8 +97,9 @@ Mở trang như bình thường, bảng chặn sẽ tự biến mất. Bảng c�
 
 | Quyền | Lý do |
 | --- | --- |
-| `activeTab`, `scripting` | Đọc link nhạc/video của tab hiện tại, chỉ khi bấm icon. |
+| `activeTab`, `scripting` | Đọc link nhạc/video, chụp ảnh và chạy tiện ích trên tab hiện tại, chỉ khi bấm icon. |
 | `downloads` | Lưu file về máy. |
+| `storage` | Nhớ trạng thái bật/tắt. |
 | Truy cập `xem20.net` | Gỡ bảng chặn. |
 
 Extension không thu thập hay gửi dữ liệu đi đâu.
@@ -86,8 +111,15 @@ extension/              Thư mục nạp vào trình duyệt
 ├── manifest.json       Khai báo extension và quyền
 ├── icon.png
 ├── popup/              Công cụ chạy khi bấm icon
-│   ├── popup.html      Mỗi công cụ một <section>
-│   └── media.js        Tải nhạc/video
+│   ├── popup.html      Mỗi tab một <section id="view-…">
+│   ├── popup.css
+│   ├── popup.js        Chuyển tab và bật/tắt extension
+│   ├── media.js        Tải nhạc/video, tốc độ phát
+│   ├── screenshot.js   Chụp trang
+│   ├── tools.js        Các tiện ích trong tab Tiện ích
+│   ├── page.js         Hàm chung: chạy code trong trang đang mở
+│   ├── file-name.js    Đặt tên file tải về
+│   └── clean-url.js    Bỏ tham số theo dõi khỏi link
 └── sites/              Script tự chạy, mỗi trang web một file
     └── xem20.net.js    Gỡ bảng chặn
 tests/                  Test, không nạp vào trình duyệt
@@ -101,14 +133,18 @@ tests/                  Test, không nạp vào trình duyệt
 { "matches": ["*://*.example.com/*"], "js": ["sites/example.com.js"] }
 ```
 
-**Công cụ trong popup** (chạy khi bấm icon): tạo `popup/<công cụ>.js`, rồi thêm vào `popup.html` một `<section>` và một thẻ `<script type="module">`. Đặt tiền tố cho `id` theo tên công cụ (như `media-list`) để không trùng nhau.
+Trong file đó, đọc `off` từ `chrome.storage.local` trước khi chạy như `sites/xem20.net.js`, để công tắc ON/OFF có tác dụng.
+
+**Tiện ích nhỏ:** thêm một `<button class="card">` vào `#view-tools` trong `popup.html` và một dòng `onClick(…)` trong `popup/tools.js`.
+
+**Công cụ có màn hình riêng:** thêm `<section id="view-tên">` và nút `<button data-view="tên">` vào `popup.html`, tạo `popup/tên.js` rồi import nó trong `popup.js`.
 
 Chỉ thêm quyền vào `manifest.json` khi tính năng thật sự cần, và ghi lý do vào bảng quyền ở trên.
 
 ## Test
 
-Chạy test (cần Node.js):
+Chạy test (cần Node.js 22 trở lên):
 
 ```bash
-node tests/media.test.cjs
+node tests/file-name.test.mjs && node tests/clean-url.test.mjs
 ```
